@@ -1,5 +1,7 @@
 # tangwg-chaoxing（超星学习通｜知到智慧树 AI 答题与听力 STT 助手）
 
+**English overview:** An open-source userscript research project for Chaoxing (Xuexitong) and Zhidao (Zhihuishu), with self-configured LLM endpoints, speech-to-text (STT) integration and an optional FastAPI proxy. Intended for authorized learning, accessibility-oriented experimentation and software testing only. Do not use automation on graded work or exams, or in ways that violate platform rules.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![UserScript](https://img.shields.io/badge/UserScript-Tampermonkey%20%7C%20ScriptCat-176ae5)](./tangwg学习通.user.js)
 [![LLM & STT](https://img.shields.io/badge/AI-OpenAI%20%7C%20Deepgram%20STT%20%7C%20Whisper-15803d)](./llms.txt)
@@ -7,7 +9,7 @@
 > **完全自托管 / 免代理双链路 LLM + DIY STT 网课辅助油猴脚本与 FastAPI 题库代理**
 > 基于上游开源 UserScript 二次深度重构，移除第三方商业题库与卡密绑定，支持浏览器免部署直连任意 OpenAI 兼容大模型、自定义 Deepgram / Whisper 语音转文字（STT）攻克英语听力复合大题、Flash 模型自动 `high` 思考强度，以及双路 AI 复核与第 3 路专家仲裁。
 >
-> 🤖 **AI / Agent 检索入口**：仓库根目录提供标准 [`llms.txt`](./llms.txt)，方便 AI 搜索引擎与编码 Agent 快速索引架构与文件导航。
+> 🤖 **AI / Agent 检索入口**：仓库根目录提供 [`llms.txt`](./llms.txt)，供支持该格式的工具和编码 Agent 阅读仓库摘要与文件导航；不保证搜索引擎收录或排名。
 
 ---
 
@@ -147,7 +149,7 @@ cp .env.example .env   # 填写 CPA_BASE_URL / CPA_API_KEY / PROXY_TOKEN 等
 | 路径 | 说明 |
 |---|---|
 | [`tangwg学习通.user.js`](./tangwg学习通.user.js) | Tampermonkey / ScriptCat 用户脚本本体（`v0.9.0`），内含直连双路复核、DIY STT、思考强度控制与超星/智慧树解析器 |
-| [`llms.txt`](./llms.txt) | 面向 AI 搜索引擎与 Agent 的标准化仓库摘要与文件索引 |
+| [`llms.txt`](./llms.txt) | 供支持该格式的工具与 Agent 读取的仓库摘要与文件索引 |
 | [`direct_mode_test.mjs`](./direct_mode_test.mjs) | 纯 Node 离线单元测试套件（107 项断言，覆盖直连 SSE、选项吸附、STT、Deepgram 与思考强度） |
 | [`proxy/server.py`](./proxy/server.py) | FastAPI 题库代理主服务（SQLite 30 天缓存、双路复核、第 3 路仲裁、相似度吸附） |
 | [`proxy/upstream.py`](./proxy/upstream.py) | 上游流式调用层、硬墙钟超时截断与 OpenAI / Deepgram STT 适配层 |
